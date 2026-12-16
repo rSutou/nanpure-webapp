@@ -1,0 +1,24 @@
+services:
+  db:
+    # メジャーバージョンを固定する（latest だと将来データ保存先の仕様変更に巻き込まれる）
+    image: postgres:17
+    environment:
+      # ${変数:-既定値}: .env や環境変数がなくても、この既定値で動く
+      POSTGRES_USER: ${POSTGRES_USER:-nanpure}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nanpure}
+      POSTGRES_DB: ${POSTGRES_DB:-nanpure}
+    volumes:
+      # データの永続化（down しても残る。消すときは down -v）
+      - db-data:/var/lib/postgresql/data
+      # 初回起動時（データ領域が空のとき）だけ実行される
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      # $$ は compose による展開を避け、コンテナ内のシェルに展開させる
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    # ports は公開しない（ホストから直接 DB に繋げない。app からだけ繋ぐ）
+
+volumes:
+  db-data:
