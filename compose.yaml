@@ -20,5 +20,18 @@ services:
       retries: 10
     # ports は公開しない（ホストから直接 DB に繋げない。app からだけ繋ぐ）
 
+  app:
+    build: .
+    environment:
+      PORT: 3000
+      # 接続先のホスト名 db は、compose が内部ネットワークで解決するサービス名
+      DATABASE_URL: postgres://${POSTGRES_USER:-nanpure}:${POSTGRES_PASSWORD:-nanpure}@db:5432/${POSTGRES_DB:-nanpure}
+    ports:
+      # 自分の PC（127.0.0.1）からだけアクセスできるように公開する
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   db-data:
