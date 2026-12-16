@@ -15,4 +15,5 @@ COPY . .
 
 ENV NODE_ENV=production
 EXPOSE 3000
-CMD ["node", "src/server.js"]
+# シード（空のときだけ投入）→ サーバ起動。exec で node を PID 1 にし、停止シグナルを直接受けられるようにする
+CMD ["sh", "-c", "node scripts/seed.js && exec node src/server.js"]
