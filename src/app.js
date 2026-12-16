@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { createPuzzlesRouter } from './routes/puzzles.js';
 
@@ -15,6 +16,9 @@ export function createApp({ pool, reward }) {
 
   // 回答は 81 文字程度なので、リクエスト本文は 1KB に制限する
   app.use('/api/puzzles', express.json({ limit: '1kb' }), createPuzzlesRouter({ pool, reward }));
+
+  // 静的配信するのは public/ だけ。報酬画像のある assets/ は配信しない
+  app.use(express.static(fileURLToPath(new URL('../public', import.meta.url))));
 
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'not_found' });
