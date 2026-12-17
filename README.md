@@ -169,5 +169,5 @@ pnpm test
  
 - `assets/rewards/clear.png` は、このプロジェクト用に作った単純な図形の仮画像です。
 - `test/validate.test.js` の例題は、Wikipedia に掲載されているナンプレの例題（File:Sudoku-by-L2G-20050714.svg）です。作者がパブリックドメインとして公開しています。
-- ライセンス: <LICENSE を置いたら、ここに種類を書く>
+- ライセンス: MIT 
  
