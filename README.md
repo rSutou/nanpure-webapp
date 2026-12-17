@@ -64,8 +64,8 @@ Node.js + PostgreSQL + Docker Compose で作っています。
 必要なのは Docker（Compose v2）だけです。
  
 ```sh
-git clone <リポジトリURL>
-cd <ディレクトリ名>
+git clone https://github.com/rSutou/nanpure-webapp.git
+cd nanpure-webapp
 docker compose up --build
 ```
  
